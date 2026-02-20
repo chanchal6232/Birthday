@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Music (Direct Link) -->
+    <audio id="bg-music" loop crossorigin="anonymous" preload="auto">
+        <source src="https://cdn.jsdelivr.net/gh/skylerto/happy-birthday@master/happy-birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Particles Container -->
+    <div id="particles-container"></div>
+
+    <!-- 1️⃣ LOADING SCREEN -->
+    <div id="loading-screen" class="loading-overlay">
+        <div class="heartbeat-container">
+            <svg class="heart-svg" viewBox="0 0 32 29.6">
+                <path
+                    d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,16,21.2,16,21.2s16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z" />
+            </svg>
+        </div>
+        <p class="loading-text">Connecting to your girlfriend's heart...</p>
+    </div>
+
+    <!-- 2️⃣ HERO SECTION -->
+    <section id="hero" class="section active">
+        <div class="glass-card hero-card">
+            <h1 class="hero-title">Happy Birthday My Love</h1>
+            <p id="typewriter" class="typewriter-text"></p>
+            <div class="hero-buttons">
+                <button id="start-day-btn">Start Our Day Together</button>
+                <button id="secret-btn" class="btn-secondary">Don't Click Me</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.5️⃣ DIGITAL COUPONS (NEW FUNNY SECTION) -->
+    <section id="coupons-section" class="section">
+        <h2 class="section-title">Your Birthday Coupons</h2>
+        <p class="subtitle">Valid forever (mostly)</p>
+        <div class="coupons-container">
+            <div class="coupon-card">
+                <span class="coupon-icon">🤐</span>
+                <h4>1 Free Win</h4>
+                <p>Redeemable during any argument. I will admit I'm wrong (even if I'm not).</p>
+            </div>
+            <div class="coupon-card">
+                <span class="coupon-icon">🍟</span>
+                <h4>The "No Sharing" Pass</h4>
+                <p>You can eat your fries and NOT share a single one with me.</p>
+            </div>
+            <div class="coupon-card">
+                <span class="coupon-icon">😴</span>
+                <h4>Sleep In Pass</h4>
+                <p>I won't blow up your phone with 50 texts until at least 11 AM.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3️⃣ VIRTUAL CELEBRATION ROOM -->
+    <section id="celebration-room" class="section">
+        <div class="glass-card room-card">
+            <h2>Our Little Celebration</h2>
+            <div class="cake-container">
+                <div class="cake" id="cake">
+                    <div class="sprinkle"></div>
+                    <div class="sprinkle"></div>
+                    <div class="sprinkle"></div>
+                    <div class="sprinkle"></div>
+                    <div class="sprinkle"></div>
+                    <div class="candle" id="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <p id="cake-message" class="hidden-message">Make a wish… but I already know I’m in it.</p>
+        </div>
+    </section>
+
+    <!-- 4️⃣ MINI GAMES SECTION -->
+    <section id="games-section" class="section">
+        <div class="games-container">
+            <!-- Game 1: Catch My Love -->
+            <div class="glass-card game-card" id="game-catch">
+                <h3>Catch My Love</h3>
+                <div class="game-area" id="catch-game-area">
+                    <div id="basket">🧺</div>
+                    <div id="score">Score: 0</div>
+                </div>
+                <p class="game-instructions">Instructions: Move your cursor or finger to catch the hearts! ❤️</p>
+                <p id="catch-feedback"></p>
+                <button onclick="startCatchGame()">Start Game</button>
+            </div>
+
+            <!-- Game 2: Memory Quiz -->
+            <div class="glass-card game-card" id="game-quiz">
+                <h3>Memory Quiz</h3>
+                <div id="quiz-content">
+                    <p id="question">Loading question...</p>
+                    <div id="options"></div>
+                </div>
+                <p id="quiz-feedback"></p>
+            </div>
+
+            <!-- Game 3: Distance Meter -->
+            <div class="glass-card game-card">
+                <h3>Distance Meter</h3>
+                <div class="map-animation">
+                    <div class="location" id="loc-1">🏠 You</div>
+                    <div class="connecting-line"></div>
+                    <div class="location" id="loc-2">🏠 Me</div>
+                </div>
+                <p class="distance-quote">"Distance means nothing when someone means everything."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ OUR STORY SECTION -->
+    <section id="story-section" class="section">
+        <h2 class="section-title">Our Story</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <img src="assets/story1.png" alt="Telegram Meeting" class="story-img">
+                    <h4>How it Started</h4>
+                    <p>We first met on Telegram! It started with simple chats, just two friends sharing their world.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <img src="assets/story2.png" alt="Holding On" class="story-img">
+                    <h4>The Turning Point</h4>
+                    <p>Remember when you wanted to leave to focus on your studies? My heart couldn't let you go. I held
+                        on tight... and I'm so glad I did.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <img src="assets/story3.png" alt="First Meeting" class="story-img">
+                    <h4>September 15, 2022</h4>
+                    <p>The magic day! Our very first meeting. Seeing you for the first time made everything real.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <img src="assets/story4.png" alt="IIT Success" class="story-img">
+                    <h4>Your Big Win: IIT!</h4>
+                    <p>I was the happiest person when you got into IIT. Your hard work paid off, and I'm so incredibly
+                        proud of you.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <img src="assets/story5.png" alt="Long Distance" class="story-img">
+                    <h4>Miles Apart, Hearts Together</h4>
+                    <p>Now we're in different colleges, facing the long distance. Fights happen, love survives, and I
+                        love you more every single day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ PRIVATE MESSAGE VAULT -->
+    <section id="vault-section" class="section">
+        <div class="glass-card vault-card">
+            <div class="lock-icon" id="vault-lock">🔒</div>
+            <div id="vault-input-area">
+                <h3>Our Private Vault</h3>
+                <p>Enter the password only we know:</p>
+                <input type="password" id="vault-password" placeholder="Nickname? Special Date?">
+                <button id="unlock-btn">Unlock My Heart</button>
+            </div>
+            <div id="vault-message" class="hidden">
+                <p id="heartfelt-message"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ SURPRISE ENDING -->
+    <section id="surprise-ending" class="section">
+        <div class="sparkle-overlay"></div>
+        <div class="glass-card end-card">
+            <h2>This is just a website...</h2>
+            <p class="final-message">But my love for you is very real.</p>
+            <button onclick="location.reload()">Replay Celebration</button>
+        </div>
+    </section>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
